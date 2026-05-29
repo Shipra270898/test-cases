@@ -1,0 +1,124 @@
+Object Type,Name,Description,PRE CONDITIONS,Owner,WORK PRODUCT,Type,Method,Input,Expected Result,Step Index,Test Case,Application,Automation Feasibility
+Test Case,TC-CPD-001_Verify Care Plan Details Audit Trail - Status Field Update,"Validate that when a Care Manager edits the Status field in Care Plan Details section, the audit trail captures Previous value, New value, User who updated, and Date timestamp as per AC1 requirement",User logged in as Care Manager with appropriate permissions and member available with active/pending Care Plan,shipra.dhingra@aetna.com,US123456_AC1,System,Manual,,,,,OneCM,Yes
+Test Case Step,,,,,,,,Login to OneCM as a Care Manager user with appropriate permissions.,User logged in successfully,1,TC-CPD-001,,
+Test Case Step,,,,,,,,Navigate to Member Search page.,Member Search page displayed,2,TC-CPD-001,,
+Test Case Step,,,,,,,,Search for a member using Member ID or Name.,Search results displayed,3,TC-CPD-001,,
+Test Case Step,,,,,,,,Select the desired member from search results.,Member selected,4,TC-CPD-001,,
+Test Case Step,,,,,,,,Drill down on the member ID to navigate to Member 360 page.,Member 360 page opened,5,TC-CPD-001,,
+Test Case Step,,,,,,,,Click on Care plan.,Care Plan section displayed,6,TC-CPD-001,,
+Test Case Step,,,,,,,,Open any Care plan record with active or pending status.,Care Plan record opened successfully,7,TC-CPD-001,,
+Test Case Step,,,,,,,,Locate and click on Care Plan Details section to expand it.,Care Plan Details section expanded,8,TC-CPD-001,,
+Test Case Step,,,,,,,,Click on the Status field to edit.,Status field becomes editable,9,TC-CPD-001,,
+Test Case Step,,,,,,,,Change the Status from current value to a different value (e.g., from 'Active' to 'Pending').,Status value changed in the field,10,TC-CPD-001,,
+Test Case Step,,,,,,,,Save the changes by clicking Save button.,Changes saved successfully; confirmation message displayed,11,TC-CPD-001,,
+Test Case Step,,,,,,,,Scroll down or navigate to the Audit Trail section of the Care Plan.,Audit Trail section displayed,12,TC-CPD-001,,
+Test Case Step,,,,,,,,Verify the audit trail record displays the Status field update with all required details.,"Audit trail displays:
+- Field Name: Status
+- Previous Value: [Original Status]
+- New Value: [Updated Status]
+- User: [Care Manager Name]
+- Date/Timestamp: [Current Date and Time in correct format]
+- Record is visible and read-only",13,TC-CPD-001,,
+Test Case,TC-CPD-002_Verify Care Plan Details Audit Trail - Multiple Fields Update,"Validate that when a Care Manager updates multiple fields (Status, Planned Review Frequency, Member able to self-manage) in Care Plan Details section, all changes are captured in the audit trail with correct Previous value, New value, User who updated, and Date timestamp as per AC1 requirement",User logged in as Care Manager with appropriate permissions and member available with active/pending Care Plan,shipra.dhingra@aetna.com,US123456_AC1,System,Manual,,,,,OneCM,Yes
+Test Case Step,,,,,,,,Login to OneCM as a Care Manager user with appropriate permissions.,User logged in successfully,1,TC-CPD-002,,
+Test Case Step,,,,,,,,Navigate to Member Search page.,Member Search page displayed,2,TC-CPD-002,,
+Test Case Step,,,,,,,,Search for a member using Member ID or Name.,Search results displayed,3,TC-CPD-002,,
+Test Case Step,,,,,,,,Select the desired member from search results.,Member selected,4,TC-CPD-002,,
+Test Case Step,,,,,,,,Drill down on the member ID to navigate to Member 360 page.,Member 360 page opened,5,TC-CPD-002,,
+Test Case Step,,,,,,,,Click on Care plan.,Care Plan section displayed,6,TC-CPD-002,,
+Test Case Step,,,,,,,,Open any Care plan record with active or pending status.,Care Plan record opened successfully,7,TC-CPD-002,,
+Test Case Step,,,,,,,,Locate and click on Care Plan Details section to expand it.,Care Plan Details section expanded,8,TC-CPD-002,,
+Test Case Step,,,,,,,,Update Status field to a different value.,Status value changed successfully,9,TC-CPD-002,,
+Test Case Step,,,,,,,,Update Planned Review Frequency field to a different value.,Planned Review Frequency value changed successfully,10,TC-CPD-002,,
+Test Case Step,,,,,,,,Update Member able to self-manage field (toggle between Yes/No options).,Member able to self-manage value changed successfully,11,TC-CPD-002,,
+Test Case Step,,,,,,,,Save all changes by clicking Save button.,All changes saved successfully; confirmation message displayed,12,TC-CPD-002,,
+Test Case Step,,,,,,,,Navigate to the Audit Trail section of the Care Plan.,Audit Trail section displayed,13,TC-CPD-002,,
+Test Case Step,,,,,,,,Verify all three field updates are recorded in the audit trail with complete details.,"Audit trail displays three separate records in chronological order:
+- Record 1: Status - Previous Value, New Value, Care Manager Name, Timestamp
+- Record 2: Planned Review Frequency - Previous Value, New Value, Care Manager Name, Timestamp
+- Record 3: Member able to self-manage - Previous Value, New Value, Care Manager Name, Timestamp
+- All timestamps are sequential
+- All entries show the same Care Manager user
+- All records are visible and read-only",14,TC-CPD-002,,
+Test Case,TC-PF-003_Verify Protective Factors Audit Trail - Child and Adult Protective Factors,"Validate that when a Care Manager adds or edits Protective Factors accordion (Child Protective Factors and Adult Protective Factors), the audit trail captures Previous value, New value, User who updated, and Date timestamp as per AC2 requirement",User logged in as Care Manager with appropriate permissions and member available with active/pending Care Plan,shipra.dhingra@aetna.com,US123456_AC2,System,Manual,,,,,OneCM,Yes
+Test Case Step,,,,,,,,Login to OneCM as a Care Manager user with appropriate permissions.,User logged in successfully,1,TC-PF-003,,
+Test Case Step,,,,,,,,Navigate to Member Search page.,Member Search page displayed,2,TC-PF-003,,
+Test Case Step,,,,,,,,Search for a member using Member ID or Name.,Search results displayed,3,TC-PF-003,,
+Test Case Step,,,,,,,,Select the desired member from search results.,Member selected,4,TC-PF-003,,
+Test Case Step,,,,,,,,Drill down on the member ID to navigate to Member 360 page.,Member 360 page opened,5,TC-PF-003,,
+Test Case Step,,,,,,,,Click on Care plan.,Care Plan section displayed,6,TC-PF-003,,
+Test Case Step,,,,,,,,Open any Care plan record with active or pending status.,Care Plan record opened successfully,7,TC-PF-003,,
+Test Case Step,,,,,,,,Locate and click on Protective Factors accordion section to expand it.,Protective Factors section expanded,8,TC-PF-003,,
+Test Case Step,,,,,,,,Click on Child Protective Factors field and add or edit the value.,Child Protective Factors value changed successfully,9,TC-PF-003,,
+Test Case Step,,,,,,,,Click on Adult Protective Factors field and add or edit the value.,Adult Protective Factors value changed successfully,10,TC-PF-003,,
+Test Case Step,,,,,,,,Save the changes by clicking Save button.,Changes saved successfully; confirmation message displayed,11,TC-PF-003,,
+Test Case Step,,,,,,,,Navigate to the Audit Trail section of the Care Plan.,Audit Trail section displayed,12,TC-PF-003,,
+Test Case Step,,,,,,,,Verify audit trail records for both Protective Factors fields are displayed with complete details.,"Audit trail displays records for both updates:
+- Child Protective Factors: Previous Value, New Value, User, Timestamp
+- Adult Protective Factors: Previous Value, New Value, User, Timestamp
+- All audit entries are visible and searchable
+- Date/Time format is consistent throughout
+- User name displays correctly for each entry
+- All records are read-only
+- Both entries show the same Care Manager user",13,TC-PF-003,,
+Test Case,TC-E2E-004_End-to-End Complete Care Plan Update with Full Audit Trail Verification,"Validate complete workflow: Care Manager logs in, navigates to member, opens care plan, updates multiple sections (Care Plan Details AC1 fields and Protective Factors AC2 fields), and verifies complete and accurate audit trail with all changes properly recorded in chronological order as per both AC1 and AC2 requirements",User logged in as Care Manager with appropriate permissions and member available with active/pending Care Plan ready for updates,shipra.dhingra@aetna.com,US123456_AC1_AC2,System,Manual,,,,,OneCM,Yes
+Test Case Step,,,,,,,,Login to OneCM as a Care Manager user with appropriate permissions.,User logged in successfully,1,TC-E2E-004,,
+Test Case Step,,,,,,,,Navigate to Member Search page.,Member Search page displayed,2,TC-E2E-004,,
+Test Case Step,,,,,,,,Search for a member using Member ID or Name.,Search results displayed,3,TC-E2E-004,,
+Test Case Step,,,,,,,,Select the desired member from search results.,Member selected,4,TC-E2E-004,,
+Test Case Step,,,,,,,,Drill down on the member ID to navigate to Member 360 page.,Member 360 page opened,5,TC-E2E-004,,
+Test Case Step,,,,,,,,Click on Care plan.,Care Plan section displayed,6,TC-E2E-004,,
+Test Case Step,,,,,,,,Open any Care plan record with active or pending status.,Care Plan record opened successfully,7,TC-E2E-004,,
+Test Case Step,,,,,,,,Expand Care Plan Details section.,Care Plan Details section expanded,8,TC-E2E-004,,
+Test Case Step,,,,,,,,Update Status field to a new value.,Status value changed successfully,9,TC-E2E-004,,
+Test Case Step,,,,,,,,Update Planned Review Frequency field to a new value.,Planned Review Frequency value changed successfully,10,TC-E2E-004,,
+Test Case Step,,,,,,,,Update Member able to self-manage field (toggle Yes/No).,Member able to self-manage value changed successfully,11,TC-E2E-004,,
+Test Case Step,,,,,,,,Expand Protective Factors accordion section.,Protective Factors section expanded,12,TC-E2E-004,,
+Test Case Step,,,,,,,,Update Child Protective Factors field with new value.,Child Protective Factors value changed successfully,13,TC-E2E-004,,
+Test Case Step,,,,,,,,Update Adult Protective Factors field with new value.,Adult Protective Factors value changed successfully,14,TC-E2E-004,,
+Test Case Step,,,,,,,,Save all changes by clicking Save button.,All changes saved successfully; confirmation message displayed,15,TC-E2E-004,,
+Test Case Step,,,,,,,,Navigate to complete Audit Trail section of the Care Plan.,Audit Trail section displayed with all historical records,16,TC-E2E-004,,
+Test Case Step,,,,,,,,Verify all 5 updates are recorded in the audit trail in correct chronological order.,"Complete audit trail displays exactly 5 updates in reverse chronological order (latest first):
+- Record 1: Adult Protective Factors update
+- Record 2: Child Protective Factors update
+- Record 3: Member able to self-manage update
+- Record 4: Planned Review Frequency update
+- Record 5: Status update
+Each entry shows: Previous Value, New Value, Care Manager Name, Exact Date/Time",17,TC-E2E-004,,
+Test Case Step,,,,,,,,Click on each audit trail entry to view complete details.,Each entry expands showing full details without errors,18,TC-E2E-004,,
+Test Case Step,,,,,,,,Logout from OneCM.,User logged out successfully,19,TC-E2E-004,,
+Test Case Step,,,,,,,,Login again to OneCM as the same Care Manager user.,User logged in successfully,20,TC-E2E-004,,
+Test Case Step,,,,,,,,Navigate back to the same member and Care Plan record.,Care Plan record opened successfully,21,TC-E2E-004,,
+Test Case Step,,,,,,,,Verify audit trail data persists and remains unchanged after logout/login.,"Audit trail displays the same 5 records:
+- All data remains intact and unchanged
+- No new entries were created during logout/login
+- All previous values and timestamps are preserved
+- Audit trail is read-only and cannot be modified
+- Complete E2E workflow validates AC1 and AC2 requirements",22,TC-E2E-004,,
+Test Case,TC-NEG-005_Verify Audit Trail Not Updated When No Changes Made,"Validate that audit trail does not create new entries when user opens Care Plan Details or Protective Factors sections without making any actual changes, ensuring system correctly distinguishes between view-only actions and actual data modifications",User logged in as Care Manager with appropriate permissions and member available with existing Care Plan audit history,shipra.dhingra@aetna.com,US123456_AC1_AC2_Negative,System,Manual,,,,,OneCM,Yes
+Test Case Step,,,,,,,,Login to OneCM as a Care Manager user with appropriate permissions.,User logged in successfully,1,TC-NEG-005,,
+Test Case Step,,,,,,,,Navigate to Member Search page.,Member Search page displayed,2,TC-NEG-005,,
+Test Case Step,,,,,,,,Search for a member using Member ID or Name.,Search results displayed,3,TC-NEG-005,,
+Test Case Step,,,,,,,,Select the desired member from search results.,Member selected,4,TC-NEG-005,,
+Test Case Step,,,,,,,,Drill down on the member ID to navigate to Member 360 page.,Member 360 page opened,5,TC-NEG-005,,
+Test Case Step,,,,,,,,Click on Care plan.,Care Plan section displayed,6,TC-NEG-005,,
+Test Case Step,,,,,,,,Open any Care plan record with active or pending status.,Care Plan record opened successfully,7,TC-NEG-005,,
+Test Case Step,,,,,,,,Expand Care Plan Details section.,Care Plan Details section expanded,8,TC-NEG-005,,
+Test Case Step,,,,,,,,Navigate to Audit Trail section and note the last entry timestamp and record count.,"Last audit entry timestamp recorded. Example:
+- Last Entry: Status Update by [User] at [2026-05-29 10:30:00]
+- Total Records: 5",9,TC-NEG-005,,
+Test Case Step,,,,,,,,Click on Status field but do NOT make any changes to the value.,Status field becomes selected/active but value remains unchanged,10,TC-NEG-005,,
+Test Case Step,,,,,,,,Click Save button without modifying any values in Care Plan Details.,Changes saved; system recognizes no changes were made,11,TC-NEG-005,,
+Test Case Step,,,,,,,,Return to Audit Trail section and verify no new entries were created.,"Audit trail shows NO new entries:
+- Last Entry timestamp remains: [2026-05-29 10:30:00] (unchanged)
+- Total Records count remains: 5 (no new record added)
+- No placeholder or empty audit records exist",12,TC-NEG-005,,
+Test Case Step,,,,,,,,Expand Protective Factors accordion section.,Protective Factors section expanded,13,TC-NEG-005,,
+Test Case Step,,,,,,,,Click on Child Protective Factors field but do NOT modify the value.,Child Protective Factors field becomes selected/active but value remains unchanged,14,TC-NEG-005,,
+Test Case Step,,,,,,,,Click on Adult Protective Factors field but do NOT modify the value.,Adult Protective Factors field becomes selected/active but value remains unchanged,15,TC-NEG-005,,
+Test Case Step,,,,,,,,Click Save button without making any changes to Protective Factors section.,Changes saved; system recognizes no changes were made,16,TC-NEG-005,,
+Test Case Step,,,,,,,,Return to Audit Trail section and verify no new entries were created.,"Audit trail shows NO new entries:
+- Last Entry timestamp remains unchanged from step 9
+- Total Records count remains: 5 (no new records added)
+- No view-only or no-change actions were recorded
+- Audit trail integrity is maintained - only actual data modifications trigger new entries",17,TC-NEG-005,,
