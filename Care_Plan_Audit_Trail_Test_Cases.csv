@@ -1,0 +1,95 @@
+Test Case ID,Test Case Name,User Story,Acceptance Criteria,Type,Priority,Description,Navigation Steps,Test Steps,Expected Result,Data Required,Status
+TC-CPD-001,Verify Care Plan Details Audit Trail - Status Field Update,US: AC1: Care Plan Details audit trail,AC1,Functional,High,"Validate that when a Care Manager edits the Status field in Care Plan Details section, the audit trail captures Previous value, New value, User who updated, and Date timestamp","1. Login to OneCM as a Care Manager user with appropriate permissions
+2. Navigate to Member Search page
+3. Search for a member using Member ID or Name
+4. Select the desired member from search results
+5. Drill down on the member ID to navigate to Member 360 page
+6. Click on Care plan
+7. Open any Care plan record with active or pending status","1. On Care Plan Details section, locate the Status field
+2. Click on the Status field to edit
+3. Change the Status from current value to a different value (e.g., from 'Active' to 'Pending')
+4. Save the changes
+5. Scroll down or click on Audit Trail section to view the changes
+6. Verify the audit trail record displays the update","Audit trail should display:
+- Field Name: Status
+- Previous Value: [Original Status]
+- New Value: [Updated Status]
+- User: [Care Manager Name]
+- Date/Timestamp: [Current Date and Time]
+- All changes are properly recorded and visible","Valid Care Manager credentials, Active Care Plan record with editable Status field, Test member ID",Active
+TC-CPD-002,Verify Care Plan Details Audit Trail - Multiple Fields Update,US: AC1: Care Plan Details audit trail,AC1,Functional,High,"Validate that when a Care Manager updates multiple fields (Status, Planned Review Frequency, Member able to self-manage) in Care Plan Details section, all changes are captured in the audit trail with correct details","1. Login to OneCM as a Care Manager user with appropriate permissions
+2. Navigate to Member Search page
+3. Search for a member using Member ID or Name
+4. Select the desired member from search results
+5. Drill down on the member ID to navigate to Member 360 page
+6. Click on Care plan
+7. Open any Care plan record with active or pending status","1. On Care Plan Details section, update Status field
+2. Update Planned Review Frequency field (change to different value)
+3. Update Member able to self-manage field (toggle Yes/No)
+4. Save all changes
+5. Navigate to Audit Trail section
+6. Verify all three field updates are recorded with correct details","Audit trail should display three separate records:
+- Record 1: Status update with Previous/New Value, User, Timestamp
+- Record 2: Planned Review Frequency update with Previous/New Value, User, Timestamp
+- Record 3: Member able to self-manage update with Previous/New Value, User, Timestamp
+- All timestamps should be in chronological order
+- All entries should show the same Care Manager user","Valid Care Manager credentials, Active Care Plan record, Test member ID",Active
+TC-PF-003,Verify Protective Factors Audit Trail - Child and Adult Protective Factors,US: AC2: Protective Factors audit trail,AC2,Functional,High,"Validate that when a Care Manager adds or edits Protective Factors accordion (Child Protective Factors and Adult Protective Factors), the audit trail captures Previous value, New value, User who updated, and Date timestamp","1. Login to OneCM as a Care Manager user with appropriate permissions
+2. Navigate to Member Search page
+3. Search for a member using Member ID or Name
+4. Select the desired member from search results
+5. Drill down on the member ID to navigate to Member 360 page
+6. Click on Care plan
+7. Open any Care plan record with active or pending status","1. Locate the Protective Factors accordion section
+2. Click to expand Protective Factors section
+3. Click on Child Protective Factors field and add/edit value
+4. Click on Adult Protective Factors field and add/edit value
+5. Save the changes
+6. Navigate to Audit Trail section
+7. Verify audit trail records for both fields","Audit trail should display records for both updates:
+- Child Protective Factors: Previous Value, New Value, User, Timestamp
+- Adult Protective Factors: Previous Value, New Value, User, Timestamp
+- All audit entries should be visible and searchable
+- Date/Time format should be consistent
+- User name should display correctly","Valid Care Manager credentials, Active Care Plan record, Test member ID",Active
+TC-E2E-004,End-to-End: Complete Care Plan Update with Full Audit Trail Verification,US: AC1 & AC2: Care Plan Details and Protective Factors audit trail,AC1 + AC2,End-to-End,High,"Validate complete workflow: Care Manager logs in, navigates to member, opens care plan, updates multiple sections (Care Plan Details and Protective Factors), and verifies complete audit trail with all changes properly recorded","1. Login to OneCM as a Care Manager user with appropriate permissions
+2. Navigate to Member Search page
+3. Search for a member using Member ID or Name
+4. Select the desired member from search results
+5. Drill down on the member ID to navigate to Member 360 page
+6. Click on Care plan
+7. Open any Care plan record with active or pending status","1. On Care Plan Details section: Update Status field and Planned Review Frequency
+2. Update Member able to self-manage field
+3. Navigate to Protective Factors accordion and expand
+4. Update Child Protective Factors field with new value
+5. Update Adult Protective Factors field with new value
+6. Save all changes
+7. Navigate to complete Audit Trail section
+8. Verify all 5 updates are recorded in chronological order
+9. Click on each audit entry to verify complete details
+10. Logout and verify audit trail persists","Complete audit trail should display all 5 updates:
+- Care Plan Details: Status, Planned Review Frequency, Member able to self-manage
+- Protective Factors: Child Protective Factors, Adult Protective Factors
+- Each entry shows: Previous Value, New Value, Care Manager Name, Exact Date/Time
+- Entries are in reverse chronological order (latest first)
+- Audit data persists after logout and login
+- All information is read-only in audit trail section","Valid Care Manager credentials, Active Care Plan record, Test member ID with editable fields",Active
+TC-NEG-005,Verify Audit Trail Not Updated When No Changes Made,US: AC1 & AC2: Care Plan Details and Protective Factors audit trail,AC1 + AC2,Negative,Medium,"Validate that audit trail does not create new entries when user opens Care Plan Details or Protective Factors sections without making any actual changes","1. Login to OneCM as a Care Manager user with appropriate permissions
+2. Navigate to Member Search page
+3. Search for a member using Member ID or Name
+4. Select the desired member from search results
+5. Drill down on the member ID to navigate to Member 360 page
+6. Click on Care plan
+7. Open any Care plan record with active or pending status","1. Open Care Plan Details section
+2. Click on Status field but do NOT make any changes
+3. Click Save without modifying any values
+4. Navigate to Audit Trail section and note the last entry timestamp
+5. Open Protective Factors accordion
+6. Click on Child Protective Factors field but do NOT modify
+7. Click Save without making changes
+8. Return to Audit Trail and verify no new entries were created","No new audit trail entries should be created:
+- Audit trail should show only previous legitimate updates
+- Last entry timestamp should remain unchanged
+- System should not record 'view-only' or 'no-change' actions
+- Save button functionality should recognize no changes were made
+- No duplicate or empty audit trail records should appear","Valid Care Manager credentials, Active Care Plan record with existing audit history, Test member ID",Active
