@@ -1,0 +1,111 @@
+Object Type,Name,Description,PRE CONDITIONS,Owner,WORK PRODUCT,Type,Method,Input,Expected Result,Step Index,Test Case,Application,Automation Feasibility
+Test Case,TC-CA-001_Verify Task Creation When Comprehensive Assessment Initiated but Not Completed After 30 Days,"Validate that when a high risk member has been identified for care management and a Comprehensive Assessment (Start of Care) has been initiated but remains incomplete after 30 calendar days from care management identification date, the system automatically creates a task with correct Subject, Priority, Due Date, and Type as per AC1 requirement",Member identified for care management (Outreach Case present) with CM Assigned Level of Care = High. Comprehensive Assessment initiated but not completed. 30+ calendar days have passed since Outreach Case creation date. State = MD, LOB = Medicaid, Program = Medicaid ICM,shipra.dhingra@aetna.com,US_Comprehensive_Assessment_Task_AC1,System,Manual,,,,,OneCM,Yes
+Test Case Step,,,,,,,,Login to OneCM as a Care Manager user with appropriate permissions.,User logged in successfully,1,TC-CA-001,,
+Test Case Step,,,,,,,,Navigate to Member Search page.,Member Search page displayed,2,TC-CA-001,,
+Test Case Step,,,,,,,,Search for a member using Member ID or Name.,Search results displayed,3,TC-CA-001,,
+Test Case Step,,,,,,,,Select the desired member from search results.,Member selected and details displayed,4,TC-CA-001,,
+Test Case Step,,,,,,,,Drill down on the member ID to navigate to Member 360 page.,Member 360 page opened showing member overview,5,TC-CA-001,,
+Test Case Step,,,,,,,,Verify member state is MD and LOB is Medicaid and Program is Medicaid ICM.,Member attributes confirmed: State=MD, LOB=Medicaid, Program=Medicaid ICM,6,TC-CA-001,,
+Test Case Step,,,,,,,,Verify member has an Outreach Case (Care Management Identification) with specific creation date.,Outreach Case present with creation date visible,7,TC-CA-001,,
+Test Case Step,,,,,,,,Verify CM Assigned Level of Care is set to High.,Level of Care confirmed as High,8,TC-CA-001,,
+Test Case Step,,,,,,,,Navigate to Assessments section.,Assessments section displayed,9,TC-CA-001,,
+Test Case Step,,,,,,,,Verify that Start of Care assessment (Comprehensive Assessment) has been initiated for the member.,Start of Care assessment status shows as Initiated/In Progress,10,TC-CA-001,,
+Test Case Step,,,,,,,,Verify that the Start of Care assessment is NOT completed (status is not Complete).,Assessment status confirmed as NOT Complete,11,TC-CA-001,,
+Test Case Step,,,,,,,,Verify that 30 or more calendar days have passed since the Outreach Case creation date (Care Management Identification date).,Current date minus Outreach Case creation date = 30+ days,12,TC-CA-001,,
+Test Case Step,,,,,,,,Navigate to Tasks section of the member record.,Tasks section displayed,13,TC-CA-001,,
+Test Case Step,,,,,,,,Verify that a task has been created for this member with Subject = 'Comprehensive Assessment Completion'.,"Task visible in Tasks list with Subject: 'Comprehensive Assessment Completion'",14,TC-CA-001,,
+Test Case Step,,,,,,,,Verify that the task Priority is set to Medium.,Task Priority confirmed as Medium,15,TC-CA-001,,
+Test Case Step,,,,,,,,Verify that the task Type is 'Complete Comprehensive Assessment'.,"Task Type confirmed as 'Complete Comprehensive Assessment'",16,TC-CA-001,,
+Test Case Step,,,,,,,,Verify that the task Due Date is calculated correctly as 60 calendar days from Outreach Case creation date OR from when CM Assigned Level of Care = High (whichever is later).,"Task Due Date = [Outreach Case creation date + 60 days] OR [Level of Care High assignment date + 60 days] (whichever is later). Example: If Outreach Case created on 2026-04-01 and Level of Care set to High on 2026-04-05, then Due Date should be 2026-06-04",17,TC-CA-001,,
+Test Case Step,,,,,,,,Click on the task to view complete task details.,Task details panel displayed showing all task information,18,TC-CA-001,,
+Test Case Step,,,,,,,,Verify task assignment is to the current Care Manager.,Task assigned to logged-in Care Manager confirmed,19,TC-CA-001,,
+Test Case Step,,,,,,,,Verify task status options are available (e.g., Open, In Progress, Completed).,Task status dropdown displayed with available options,20,TC-CA-001,,
+Test Case,TC-CA-002_Verify Task Creation with Correct Due Date Calculation for High Risk Member,"Validate that the task due date is correctly calculated as 60 calendar days from the later of: (1) Care Management Identification Date (Outreach Case creation date) or (2) Date when CM Assigned Level of Care = High, ensuring proper date logic as per AC1 requirement",Member identified for care management with Outreach Case. CM Assigned Level of Care changed to High after initial Outreach Case creation. Comprehensive Assessment initiated but incomplete. 30+ days from Outreach Case creation. State = MD, LOB = Medicaid, Program = Medicaid ICM,shipra.dhingra@aetna.com,US_Comprehensive_Assessment_Task_AC1,System,Manual,,,,,OneCM,Yes
+Test Case Step,,,,,,,,Login to OneCM as a Care Manager user with appropriate permissions.,User logged in successfully,1,TC-CA-002,,
+Test Case Step,,,,,,,,Navigate to Member Search page.,Member Search page displayed,2,TC-CA-002,,
+Test Case Step,,,,,,,,Search for a member using Member ID or Name.,Search results displayed,3,TC-CA-002,,
+Test Case Step,,,,,,,,Select the desired member from search results.,Member selected and details displayed,4,TC-CA-002,,
+Test Case Step,,,,,,,,Drill down on the member ID to navigate to Member 360 page.,Member 360 page opened showing member overview,5,TC-CA-002,,
+Test Case Step,,,,,,,,Verify member state is MD and LOB is Medicaid and Program is Medicaid ICM.,Member attributes confirmed: State=MD, LOB=Medicaid, Program=Medicaid ICM,6,TC-CA-002,,
+Test Case Step,,,,,,,,Navigate to member timeline or history to verify Outreach Case creation date (Care Management Identification Date).,Outreach Case creation date recorded. Example: 2026-04-01,7,TC-CA-002,,
+Test Case Step,,,,,,,,Navigate to Care Management section and verify the date when CM Assigned Level of Care was set to High.,Level of Care High assignment date recorded. Example: 2026-04-10,8,TC-CA-002,,
+Test Case Step,,,,,,,,Compare the two dates to determine the later date for due date calculation.,"Later date identified: 2026-04-10 (Level of Care High date is later than Outreach Case creation date 2026-04-01)",9,TC-CA-002,,
+Test Case Step,,,,,,,,Navigate to Assessments section and verify Start of Care assessment is initiated but not completed.,"Start of Care assessment status: Initiated/In Progress, not Complete",10,TC-CA-002,,
+Test Case Step,,,,,,,,Verify that at least 30 calendar days have passed since Outreach Case creation date.,Days elapsed from 2026-04-01 to current date = 30+ days confirmed,11,TC-CA-002,,
+Test Case Step,,,,,,,,Navigate to Tasks section and locate the Comprehensive Assessment Completion task.,"Task found with Subject: 'Comprehensive Assessment Completion'",12,TC-CA-002,,
+Test Case Step,,,,,,,,Verify that the Due Date is calculated as 60 days from the later date (2026-04-10).,"Task Due Date = 2026-04-10 + 60 days = 2026-06-09. Due Date displays as 2026-06-09 (or equivalent format)",13,TC-CA-002,,
+Test Case Step,,,,,,,,Verify task properties: Subject, Priority (Medium), Type (Complete Comprehensive Assessment).,"All properties confirmed:
+- Subject: 'Comprehensive Assessment Completion'
+- Priority: Medium
+- Type: 'Complete Comprehensive Assessment'",14,TC-CA-002,,
+Test Case Step,,,,,,,,Verify task is visible and active in the member's task list.,"Task displays in Tasks section with status Open/Active",15,TC-CA-002,,
+Test Case,TC-CA-003_Verify Prevent Duplicate Task Creation When Task Already Exists,"Validate that when a task for 'Comprehensive Assessment Completion' already exists for a member meeting AC1 criteria, the system does NOT create a duplicate task when the rule engine evaluates the member record again, ensuring task uniqueness as per AC2 requirement",Member with existing Comprehensive Assessment Completion task (created per AC1). Member still meets AC1 criteria (High risk, assessment initiated but not completed, 30+ days passed). State = MD, LOB = Medicaid, Program = Medicaid ICM,shipra.dhingra@aetna.com,US_Comprehensive_Assessment_Task_AC2,System,Manual,,,,,OneCM,Yes
+Test Case Step,,,,,,,,Login to OneCM as a Care Manager user with appropriate permissions.,User logged in successfully,1,TC-CA-003,,
+Test Case Step,,,,,,,,Navigate to Member Search page.,Member Search page displayed,2,TC-CA-003,,
+Test Case Step,,,,,,,,Search for a member using Member ID or Name.,Search results displayed,3,TC-CA-003,,
+Test Case Step,,,,,,,,Select the desired member from search results.,Member selected and details displayed,4,TC-CA-003,,
+Test Case Step,,,,,,,,Drill down on the member ID to navigate to Member 360 page.,Member 360 page opened showing member overview,5,TC-CA-003,,
+Test Case Step,,,,,,,,Verify member state is MD and LOB is Medicaid and Program is Medicaid ICM.,Member attributes confirmed: State=MD, LOB=Medicaid, Program=Medicaid ICM,6,TC-CA-003,,
+Test Case Step,,,,,,,,Navigate to Tasks section of the member record.,Tasks section displayed,7,TC-CA-003,,
+Test Case Step,,,,,,,,Verify that a task with Subject 'Comprehensive Assessment Completion' already exists for this member.,"Existing task found with Subject: 'Comprehensive Assessment Completion'. Task ID and creation timestamp recorded. Example: Task ID: TSK-12345, Created: 2026-05-01",8,TC-CA-003,,
+Test Case Step,,,,,,,,Record the task ID and creation timestamp of the existing task.,"Existing Task Details:
+- Task ID: TSK-12345
+- Subject: Comprehensive Assessment Completion
+- Priority: Medium
+- Type: Complete Comprehensive Assessment
+- Created: 2026-05-01",9,TC-CA-003,,
+Test Case Step,,,,,,,,Verify member still meets all AC1 qualifying criteria: Outreach Case exists, Level of Care = High, Start of Care initiated but not completed, 30+ days passed.,"All AC1 criteria verified:
+- Outreach Case present
+- Level of Care: High
+- Start of Care: Initiated, not Complete
+- Days elapsed: 30+",10,TC-CA-003,,
+Test Case Step,,,,,,,,Trigger rule engine re-evaluation (manual refresh or wait for automated schedule).,Rule engine evaluation initiated,11,TC-CA-003,,
+Test Case Step,,,,,,,,Navigate to Tasks section again to check for task count and any new task creation.,"Tasks section displayed showing task list",12,TC-CA-003,,
+Test Case Step,,,,,,,,Verify that the original task (TSK-12345) still exists with same ID and creation timestamp.,"Original task found unchanged:
+- Task ID: TSK-12345 (same ID)
+- Subject: Comprehensive Assessment Completion
+- Created: 2026-05-01 (same timestamp)",13,TC-CA-003,,
+Test Case Step,,,,,,,,Verify that NO duplicate task has been created.,"Task count remains 1 (for this type):
+- No new task with different ID created
+- No duplicate entries in task list
+- Only one 'Comprehensive Assessment Completion' task exists",14,TC-CA-003,,
+Test Case Step,,,,,,,,Search for all tasks with Subject 'Comprehensive Assessment Completion' for this member to confirm no duplicates exist.,"Search results show exactly 1 task matching criteria:
+- Task ID: TSK-12345
+- No duplicate tasks in results",15,TC-CA-003,,
+Test Case Step,,,,,,,,Click on the task to verify all task properties remain unchanged (Subject, Priority, Type, Due Date).,"Task properties confirmed unchanged:
+- Subject: 'Comprehensive Assessment Completion'
+- Priority: Medium
+- Type: 'Complete Comprehensive Assessment'
+- Due Date: 2026-06-09 (unchanged)",16,TC-CA-003,,
+Test Case,TC-E2E-005_End-to-End Complete Comprehensive Assessment Task Workflow,"Validate complete workflow: High risk member identified for care management, Start of Care assessment initiated but remains incomplete, 30+ days pass, system creates task, rule engine re-evaluates preventing duplicate task, and Care Manager completes assessment to resolve task as per both AC1 and AC2 requirements","Member in State=MD, LOB=Medicaid, Program=Medicaid ICM. Outreach Case created 30+ days ago. CM Assigned Level of Care = High. Start of Care assessment initiated but incomplete. No existing Comprehensive Assessment Completion task",shipra.dhingra@aetna.com,US_Comprehensive_Assessment_Task_E2E,System,Manual,,,,,OneCM,Yes
+Test Case Step,,,,,,,,Login to OneCM as a Care Manager user with appropriate permissions.,User logged in successfully,1,TC-E2E-005,,
+Test Case Step,,,,,,,,Navigate to Member Search page.,Member Search page displayed,2,TC-E2E-005,,
+Test Case Step,,,,,,,,Search for a member using Member ID or Name.,Search results displayed,3,TC-E2E-005,,
+Test Case Step,,,,,,,,Select the desired member from search results.,Member selected and details displayed,4,TC-E2E-005,,
+Test Case Step,,,,,,,,Drill down on the member ID to navigate to Member 360 page.,Member 360 page opened showing member overview,5,TC-E2E-005,,
+Test Case Step,,,,,,,,Verify member state is MD and LOB is Medicaid and Program is Medicaid ICM.,Member attributes confirmed: State=MD, LOB=Medicaid, Program=Medicaid ICM,6,TC-E2E-005,,
+Test Case Step,,,,,,,,Verify member has Outreach Case (Care Management Identification) with creation date 30+ days ago.,Outreach Case present with creation date: 2026-04-01 (30+ days elapsed),7,TC-E2E-005,,
+Test Case Step,,,,,,,,Verify CM Assigned Level of Care is High.,Level of Care confirmed as High,8,TC-E2E-005,,
+Test Case Step,,,,,,,,Navigate to Assessments section and verify Start of Care assessment is initiated but NOT completed.,"Start of Care assessment status: Initiated/In Progress, not Complete",9,TC-E2E-005,,
+Test Case Step,,,,,,,,Navigate to Tasks section and verify Comprehensive Assessment Completion task has been created.,"Task found with:
+- Subject: 'Comprehensive Assessment Completion'
+- Priority: Medium
+- Type: 'Complete Comprehensive Assessment'
+- Due Date: 60 days from Outreach Case creation or Level of Care High date (whichever later)",10,TC-E2E-005,,
+Test Case Step,,,,,,,,Record the task ID and verify task assignment to current Care Manager.,Task ID recorded and assignment confirmed,11,TC-E2E-005,,
+Test Case Step,,,,,,,,Trigger rule engine re-evaluation to verify no duplicate task is created.,Rule engine evaluation completed,12,TC-E2E-005,,
+Test Case Step,,,,,,,,Navigate back to Tasks section and verify only one Comprehensive Assessment Completion task exists.,"Task count verified: exactly 1 task with this Subject/Type. No duplicates created",13,TC-E2E-005,,
+Test Case Step,,,,,,,,Click on the Comprehensive Assessment Completion task to open it.,Task details panel opened,14,TC-E2E-005,,
+Test Case Step,,,,,,,,Click on the task action to navigate to the Start of Care assessment.,"Navigation link provided or inline edit option available to access Start of Care assessment from task",15,TC-E2E-005,,
+Test Case Step,,,,,,,,Navigate to Assessments section and open the Start of Care assessment.,Start of Care assessment opened for editing,16,TC-E2E-005,,
+Test Case Step,,,,,,,,Complete the Start of Care assessment by filling in all required fields with appropriate answers.,Assessment fields completed with valid data,17,TC-E2E-005,,
+Test Case Step,,,,,,,,Save and submit the Start of Care assessment.,Assessment saved successfully and status changed to Complete,18,TC-E2E-005,,
+Test Case Step,,,,,,,,Navigate back to Tasks section and verify the Comprehensive Assessment Completion task status has been updated.,"Task status updated (e.g., to Completed, or marked as resolved based on assessment completion)",19,TC-E2E-005,,
+Test Case Step,,,,,,,,Verify that no new Comprehensive Assessment Completion tasks are created after assessment completion.,"Tasks list shows:
+- Original task present with updated status
+- No new tasks created
+- Task closure/completion properly recorded",20,TC-E2E-005,,
+Test Case Step,,,,,,,,Logout and login as another Care Manager to verify task visibility and audit trail.,"New Care Manager logged in. Task details and audit history visible. Member audit log shows:
+- Task creation event
+- Assessment completion event
+- All timestamps recorded",21,TC-E2E-005,,
