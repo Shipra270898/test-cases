@@ -1,0 +1,104 @@
+Test Case ID,Test Case Name,User Story,Acceptance Criteria,Type,Priority,Description,Navigation Steps,Test Steps,Expected Result,Data Required,Status
+TC-MSM-001,Verify Member able to Self-Manage Field is Required when Care Plan Status is Active - Q1 Validation,US: Member able to Self-Manage field requirement based on Care Plan Status,AC1,Functional,High,"Validate that the 'Member able to Self-Manage?' field is mandatory when Care Plan status is set to Active. When user attempts to save a Care Plan with Active status while this field is blank, the system should prevent the save operation and display appropriate validation message. This test validates Question 1: Field is required when Care Plan status is Active Or Closed","1. Login to OneCM as a Care Manager user with appropriate permissions
+2. Navigate to Member Search page
+3. Search for a member using Member ID or Name
+4. Select the desired member from search results
+5. Drill down on the member ID to navigate to Member 360 page
+6. Click on Care plan
+7. Open any Care plan record with editable status","1. Verify Care Plan Details section is displayed
+2. Locate the Status field and change the value to 'Active'
+3. Locate the 'Member able to Self-Manage?' field and ensure it is blank/empty
+4. Verify no value is selected in the Member able to Self-Manage field (Q1 validation point)
+5. Click the Save button to attempt saving the Care Plan
+6. Observe the system response and validation behavior
+7. Verify the validation message appears on screen","System should prevent the Care Plan from being saved:
+- Save operation should fail/be blocked
+- Validation error message should display: 'Complete this field.'
+- Error message should be associated with the 'Member able to Self-Manage?' field
+- Field should be highlighted or marked as required (Q1 validation confirmed)
+- User should remain on the same page to correct the error
+- No changes should be persisted to the database","Valid Care Manager credentials, Active Care Plan record, Test member ID, Care Plan Status field set to 'Active'",Active
+TC-MSM-002,Verify Member able to Self-Manage Field is Required when Care Plan Status is Closed - Q1 Validation,US: Member able to Self-Manage field requirement based on Care Plan Status,AC1,Functional,High,"Validate that the 'Member able to Self-Manage?' field is mandatory when Care Plan status is set to Closed. When user attempts to save a Care Plan with Closed status while this field is blank, the system should prevent the save operation and display appropriate validation message. This test validates Question 1: Field is required when Care Plan status is Active Or Closed","1. Login to OneCM as a Care Manager user with appropriate permissions
+2. Navigate to Member Search page
+3. Search for a member using Member ID or Name
+4. Select the desired member from search results
+5. Drill down on the member ID to navigate to Member 360 page
+6. Click on Care plan
+7. Open any Care plan record with editable status","1. Verify Care Plan Details section is displayed
+2. Locate the Status field and change the value to 'Closed'
+3. Locate the 'Member able to Self-Manage?' field and ensure it is blank/empty
+4. Verify no value is selected in the Member able to Self-Manage field (Q1 validation point)
+5. Make an additional change to another field to ensure form is being edited
+6. Click the Save button to attempt saving the Care Plan
+7. Observe the system response and validation behavior
+8. Verify the validation message appears on screen","System should prevent the Care Plan from being saved:
+- Save operation should fail/be blocked
+- Validation error message should display: 'Complete this field.'
+- Error message should be associated with the 'Member able to Self-Manage?' field
+- Field should be highlighted or marked as required (Q1 validation confirmed)
+- User should remain on the same page to correct the error
+- No changes should be persisted to the database
+- Other field changes should not be saved","Valid Care Manager credentials, Active Care Plan record, Test member ID, Care Plan Status field set to 'Closed'",Active
+TC-MSM-003,Verify Member able to Self-Manage Field is Not Required when Care Plan Status is Pending - Q2 Validation,US: Member able to Self-Manage field requirement based on Care Plan Status,AC2,Functional,High,"Validate that the 'Member able to Self-Manage?' field is NOT mandatory when Care Plan status is set to Pending. When user makes changes to other fields and leaves Member able to Self-Manage field blank, the system should allow the Care Plan to be saved successfully. This test validates Question 2: Field is not required for other Care Plan Statuses","1. Login to OneCM as a Care Manager user with appropriate permissions
+2. Navigate to Member Search page
+3. Search for a member using Member ID or Name
+4. Select the desired member from search results
+5. Drill down on the member ID to navigate to Member 360 page
+6. Click on Care plan
+7. Open any Care plan record with editable status","1. Verify Care Plan Details section is displayed
+2. Locate the Status field and change the value to 'Pending'
+3. Locate the 'Member able to Self-Manage?' field and ensure it remains blank/empty
+4. Verify no value is selected in the Member able to Self-Manage field (Q2 validation point)
+5. Make a change to another field (e.g., Planned Review Frequency) to ensure changes are being made
+6. Click the Save button to attempt saving the Care Plan
+7. Observe the system response and validation behavior
+8. Verify that save operation is successful","System should allow the Care Plan to be saved successfully:
+- Save operation should complete without errors (Q2 validation confirmed)
+- No validation error message should appear for Member able to Self-Manage field
+- Field should NOT be marked as mandatory when status is Pending
+- Changes to other fields should be persisted to the database
+- Success message should display indicating Care Plan was updated
+- Audit trail should record the changes made
+- User should be able to navigate away from the record","Valid Care Manager credentials, Active Care Plan record, Test member ID, Care Plan Status field set to 'Pending', Other editable fields available",Active
+TC-MSM-004,Verify Member able to Self-Manage Field is Not Required when Care Plan Status is Draft - Q2 Validation,US: Member able to Self-Manage field requirement based on Care Plan Status,AC2,Functional,High,"Validate that the 'Member able to Self-Manage?' field is NOT mandatory when Care Plan status is set to Draft. When user makes changes to other fields and leaves Member able to Self-Manage field blank, the system should allow the Care Plan to be saved successfully. This test validates Question 2: Field is not required for other Care Plan Statuses","1. Login to OneCM as a Care Manager user with appropriate permissions
+2. Navigate to Member Search page
+3. Search for a member using Member ID or Name
+4. Select the desired member from search results
+5. Drill down on the member ID to navigate to Member 360 page
+6. Click on Care plan
+7. Open any Care plan record with editable status","1. Verify Care Plan Details section is displayed
+2. Locate the Status field and ensure the value is set to 'Draft'
+3. Locate the 'Member able to Self-Manage?' field and ensure it remains blank/empty
+4. Verify no value is selected in the Member able to Self-Manage field (Q2 validation point)
+5. Make changes to other fields (e.g., Planned Review Frequency, Problem Description) to ensure modifications are made
+6. Click the Save button to attempt saving the Care Plan
+7. Observe the system response and validation behavior
+8. Verify that save operation is successful","System should allow the Care Plan to be saved successfully:
+- Save operation should complete without errors (Q2 validation confirmed)
+- No validation error message should appear for Member able to Self-Manage field
+- Field should NOT be marked as mandatory when status is Draft
+- Multiple field changes should be persisted to the database
+- Success message should display indicating Care Plan was updated
+- Audit trail should record all changes made
+- User should be able to navigate away from the record","Valid Care Manager credentials, Draft Care Plan record, Test member ID, Care Plan Status field set to 'Draft', Other editable fields available",Active
+TC-MSM-E2E-005,End-to-End: Complete Member Self-Manage Field Validation Workflow with All Status Scenarios,US: Member able to Self-Manage field requirement based on Care Plan Status,AC1 + AC2,End-to-End,High,"Comprehensive end-to-end validation of the Member able to Self-Manage field requirement logic across all Care Plan statuses. This test validates both acceptance criteria by testing: (Q1) Field is required when Care Plan status is Active or Closed - attempting to save should fail, and (Q2) Field is not required for other statuses - save should succeed. Complete workflow includes multiple status transitions and validation scenarios.","1. Login to OneCM as a Care Manager user with appropriate permissions
+2. Navigate to Member Search page
+3. Search for a member using Member ID or Name
+4. Select the desired member from search results
+5. Drill down on the member ID to navigate to Member 360 page
+6. Click on Care plan
+7. Open any Care plan record with editable status","1. SCENARIO 1 - Q1 Validation (Required Status): Change Care Plan Status to 'Active' and leave Member able to Self-Manage field blank, then click Save and verify validation error appears
+2. Provide a value to Member able to Self-Manage field, click Save and verify success
+3. SCENARIO 2 - Q1 Validation (Required Status): Change Care Plan Status to 'Closed' and clear the Member able to Self-Manage field, then click Save and verify validation error appears
+4. Provide a value to Member able to Self-Manage field again, click Save and verify success
+5. SCENARIO 3 - Q2 Validation (Not Required Status): Change Care Plan Status to 'Pending' and leave Member able to Self-Manage field blank, modify another field, click Save and verify success without validation error
+6. SCENARIO 4 - Q2 Validation (Not Required Status): Change Care Plan Status to 'Draft' and leave Member able to Self-Manage field blank, modify another field, click Save and verify success
+7. Verify complete audit trail shows all changes across all scenarios
+8. Logout and verify all changes are persisted
+9. Login again and navigate back to Care Plan to confirm persistence","All scenarios should execute as expected:
+- SCENARIO 1 & 2 Results (Q1): When status is Active or Closed and Member able to Self-Manage field is blank, save should fail with 'Complete this field.' validation message. After providing value, save should succeed and changes should persist.
+- SCENARIO 3 & 4 Results (Q2): When status is Pending or Draft (non-Active/Closed) and Member able to Self-Manage field is blank, save should succeed without validation error, even with blank field. Other field changes should be persisted.
+- Audit Trail: All changes should be recorded with Previous Value, New Value, User, and Timestamp for each update
+- Data Persistence: All changes should remain after logout/login cycle
+- No unexpected validation errors should occur in non-Active/Closed status scenarios
+- Field requirement behavior should be consistent across all test scenarios","Valid Care Manager credentials, Active Care Plan record with multiple editable fields, Test member ID with flexible status, Multiple status options available (Active, Closed, Pending, Draft)",Active
