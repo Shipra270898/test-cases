@@ -1,0 +1,129 @@
+Test Case ID,Test Case Name,Test Type,Module,Feature,User Role,Acceptance Criteria,Pre-Conditions,Navigation Steps,Test Steps,Expected Results,Pass Criteria,Status,Priority
+TC_PRE_GAD7_001,Validate Pre-Assessment Question Q1 Assessment Method is Required,Functional,Assessments,GAD-7 Assessment,Care Manager,"AC1: Pre-assessment Question Q1 - Assessment Method is a required field with options: Face to Face, Telephone, Mail, Portal, Virtual, Kiosk",User should be logged in with Care Manager role and permissions; Member record should be available in the system,"1. Login to OneCM as a Care Manager user with appropriate permissions
+2. Navigate to Member Search page
+3. Search for a member using Member ID or Name
+4. Select the desired member from search results
+5. Drill down on the member ID to navigate to Member 360 page
+6. Click on Assessment
+7. Start GAD-7 assessment","1. Verify that Q1 Assessment Method field is displayed as a required field (marked with asterisk or required indicator)
+2. Verify dropdown contains all 5 options: Face to Face, Telephone, Mail, Portal, Virtual, Kiosk
+3. Attempt to proceed without selecting any option for Q1
+4. Verify error message is displayed for missing Q1 response
+5. Select an option (e.g., Face to Face)
+6. Verify selection is accepted and saved","1. Q1 Assessment Method field is displayed with required indicator
+2. All 5 dropdown options are available and selectable: Face to Face, Telephone, Mail, Portal, Virtual, Kiosk
+3. System prevents progression without selecting Q1
+4. Error message 'Assessment Method is required' is displayed
+5. Selected option is saved successfully","All steps completed successfully; Required field validation working; Error message displayed appropriately; Selection saved",Not Started,High
+TC_PRE_GAD7_002,Validate Pre-Assessment Question Q2 Assessment Setting is Required,Functional,Assessments,GAD-7 Assessment,Care Manager,"AC1: Pre-assessment Question Q2 - Assessment Setting is a required field with 17 options including residential settings, provider offices, member's home, etc.",User should be logged in with Care Manager role and permissions; Member record should be available; Q1 should be completed,"1. Login to OneCM as a Care Manager user with appropriate permissions
+2. Navigate to Member Search page
+3. Search for a member using Member ID or Name
+4. Select the desired member from search results
+5. Drill down on the member ID to navigate to Member 360 page
+6. Click on Assessment
+7. Start GAD-7 assessment
+8. Complete Q1 Assessment Method","1. Verify Q2 Assessment Setting field is displayed as required field
+2. Verify all 17 options are present: Assisted Living Facility, BH Assisted Living Home, Day program, Foster Care Agency, Foster Home-Adult, Foster Home-Child, Hospital, I/DD Group Home, ICF/Mental Rehab Worksite, Institute for Mental Disorders, Juvenile Detention Center, Member homeless, Member's own home, Nursing Facility, Provider Office, Work site, and Other
+3. Verify required field indicator is shown
+4. Attempt to proceed to Q3 without selecting Q2
+5. Verify error message is displayed
+6. Select an option (e.g., Member's own home)
+7. Verify narrative/details field appears when applicable (e.g., for homeless or other locations)
+8. Enter required details
+9. Verify selection is saved","1. Q2 Assessment Setting field displayed with required indicator
+2. All 17 options are available in dropdown
+3. System prevents progression without Q2 selection
+4. Error message 'Assessment Setting is required' displayed
+5. When selecting location requiring documentation (Member's own home, homeless, etc.), narrative field appears
+6. Narrative details can be entered and saved
+7. Selected option and narrative are saved successfully","All validation steps passed; All 17 options available; Error validation working; Narrative field appears for applicable options; Data saved",Not Started,High
+TC_PRE_GAD7_003,Validate Pre-Assessment Question Q3 Assessment Conducted With is Required,Functional,Assessments,GAD-7 Assessment,Care Manager,"AC1: Pre-assessment Question Q3 - Assessment Conducted With is a required field with 8 options: Member, Parent/Guardian, Foster Parent, Spouse, Son/daughter, Significant Other, Next, Other with conditional documentation",User should be logged in with Care Manager role and permissions; Member record should be available; Q1 and Q2 should be completed,"1. Login to OneCM as a Care Manager user with appropriate permissions
+2. Navigate to Member Search page
+3. Search for a member using Member ID or Name
+4. Select the desired member from search results
+5. Drill down on the member ID to navigate to Member 360 page
+6. Click on Assessment
+7. Start GAD-7 assessment
+8. Complete Q1 Assessment Method and Q2 Assessment Setting","1. Verify Q3 Assessment Conducted With field is displayed as required field
+2. Verify all 8 options are present: Member, Parent/Guardian, Foster Parent, Spouse, Son/daughter, Significant Other, Next, Other
+3. Verify required field indicator is shown
+4. Attempt to submit without selecting Q3
+5. Verify error message is displayed
+6. Select 'Member' option
+7. Verify selection is saved
+8. Change selection to 'Other'
+9. Verify narrative/details field appears
+10. Enter required details for 'Other' option
+11. Verify details are saved
+12. Click Next button to proceed to next section","1. Q3 Assessment Conducted With field displayed with required indicator
+2. All 8 options available: Member, Parent/Guardian, Foster Parent, Spouse, Son/daughter, Significant Other, Next, Other
+3. System prevents submission without Q3 selection
+4. Error message 'Assessment Conducted With is required' displayed
+5. Selection of Member option is saved successfully
+6. When 'Other' selected, conditional narrative field appears
+7. Narrative details can be entered for Other option
+8. Selection and conditional details saved
+9. Next button available and functional to proceed to main assessment","All 8 options available and selectable; Required field validation working; Conditional field appears for Other option; Data saved; Navigation to next section successful",Not Started,High
+TC_MAIN_GAD7_004,Validate Main Assessment Question Responses Cannot be Empty on Submit,Functional,Assessments,GAD-7 Assessment,Care Manager,"AC2: Assessments must not allow submission without responses for required questions when user clicks submit button - All pre-assessment and main assessment questions must have responses before submission",User should be logged in; Member record available; Pre-assessment Q1, Q2, Q3 completed; Main assessment questions should be visible,"1. Login to OneCM as a Care Manager user with appropriate permissions
+2. Navigate to Member Search page
+3. Search for a member using Member ID or Name
+4. Select the desired member from search results
+5. Drill down on the member ID to navigate to Member 360 page
+6. Click on Assessment
+7. Start GAD-7 assessment
+8. Complete all Pre-assessment questions (Q1, Q2, Q3)
+9. Click Next to proceed to Main Assessment section","1. Verify all main assessment questions are displayed
+2. Leave at least one main assessment question without response
+3. Scroll through all questions to verify they are unanswered
+4. Locate and click Submit button
+5. Verify validation occurs before submission
+6. Verify error messages appear for all unanswered main assessment questions
+7. Navigate back and review which questions require responses
+8. Fill in one previously empty question
+9. Click Submit again
+10. Verify error message still appears for remaining empty questions
+11. Continue filling all questions
+12. Click Submit when all questions answered
+13. Verify successful submission message appears","1. All main assessment questions display on screen
+2. Submit button is available and clickable
+3. System validates before submission (not after)
+4. Clear error messages displayed: 'This field is required' for each empty question
+5. Error messages persist until all questions answered
+6. Partial completion does not allow submission
+7. System highlights/focuses on unanswered questions
+8. After all questions answered, Submit succeeds
+9. Confirmation message: 'Assessment submitted successfully' displayed
+10. Assessment data is saved with timestamp","All questions required; Validation prevents submission with empty fields; Error messages clear and helpful; Submission successful when complete",Not Started,High
+TC_E2E_GAD7_005,End-to-End GAD-7 Assessment Completion with Full Question Validation,End-to-End,Assessments,GAD-7 Assessment,Care Manager,"AC1 & AC2: Complete end-to-end GAD-7 assessment including all pre-assessment questions (Q1, Q2, Q3), main assessment questions, and validation that submission is only allowed when all required questions are answered","User logged in as Care Manager with permissions; Member available in system; No existing GAD-7 assessment for this member in current period","1. Login to OneCM as a Care Manager user with appropriate permissions
+2. Navigate to Member Search page by clicking Members menu
+3. Search for a member using Member ID or Name
+4. Select the desired member from search results
+5. Drill down on the member ID to navigate to Member 360 page
+6. Click on Assessment tab
+7. Select GAD-7 assessment type
+8. Click Start Assessment","1. VERIFY PRE-ASSESSMENT SECTION: Complete Q1 Assessment Method by selecting 'Face to Face' from dropdown
+2. Complete Q2 Assessment Setting by selecting 'Member's own home' from dropdown and entering location details in narrative
+3. Complete Q3 Assessment Conducted With by selecting 'Member' from dropdown
+4. Click Next button to proceed to Main Assessment
+5. VERIFY MAIN ASSESSMENT SECTION: System displays all main GAD-7 questions
+6. Verify each question is labeled with question number and text
+7. Answer each main assessment question by selecting appropriate response
+8. Scroll through entire assessment to view all questions
+9. Verify no questions are left empty by reviewing summary
+10. Click Submit button
+11. VERIFY VALIDATION: System validates all responses are present
+12. Verify confirmation message appears
+13. Verify assessment is saved with date/time stamp
+14. Click Save/Close to return to Member 360 page
+15. Verify assessment appears in Member's assessment history with COMPLETED status","1. Q1 Assessment Method saved as 'Face to Face'
+2. Q2 Assessment Setting saved as 'Member's own home' with location details
+3. Q3 Assessment Conducted With saved as 'Member'
+4. Navigation to Main Assessment successful
+5. All main assessment questions displayed with proper formatting
+6. Each question has response options appropriate to GAD-7 standard
+7. All questions can be answered
+8. No validation errors on Submit when all questions answered
+9. Submission successful with confirmation message: 'GAD-7 Assessment submitted and saved successfully'
+10. Assessment record created with: Member ID, Assessment Date, Completion Date, Assessor Name, Status (COMPLETED)
+11. Assessment appears in Member 360 page assessment history
+12. Previous assessments still visible for comparison","Complete end-to-end workflow validated; All pre-assessment questions validated; All main assessment questions answered; Submission successful; Assessment saved; Record visible in history; No data loss; All validations passed",Not Started,Critical
